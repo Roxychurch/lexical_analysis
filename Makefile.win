@@ -1,0 +1,40 @@
+# Project: WordParse
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = DFAMatrix.o MainProcess.o StatusList.o TokenDict.o WordParseClass.o
+LINKOBJ  = DFAMatrix.o MainProcess.o StatusList.o TokenDict.o WordParseClass.o
+LIBS     = -L"D:/develops/devc/Dev-Cpp/MinGW64/lib" -L"D:/develops/devc/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -lkernel32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -lshell32 -lole32 -loleaut32 -luuid -lodbc32 -lodbccp32 -lkernel32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -lshell32 -lole32 -loleaut32 -luuid -lodbc32 -lodbccp32
+INCS     = -I"D:/develops/devc/Dev-Cpp/MinGW64/include" -I"D:/develops/devc/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"D:/develops/devc/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"D:/develops/devc/Dev-Cpp/MinGW64/include" -I"D:/develops/devc/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"D:/develops/devc/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"D:/develops/devc/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = WordParse.exe
+CXXFLAGS = $(CXXINCS) -D__GNUWIN32__ -W -DWIN32 -DNDEBUG -D_CONSOLE -D_MBCS
+CFLAGS   = $(INCS) -D__GNUWIN32__ -W -DWIN32 -DNDEBUG -D_CONSOLE -D_MBCS
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+DFAMatrix.o: DFAMatrix.cpp
+	$(CPP) -c DFAMatrix.cpp -o DFAMatrix.o $(CXXFLAGS)
+
+MainProcess.o: MainProcess.cpp
+	$(CPP) -c MainProcess.cpp -o MainProcess.o $(CXXFLAGS)
+
+StatusList.o: StatusList.cpp
+	$(CPP) -c StatusList.cpp -o StatusList.o $(CXXFLAGS)
+
+TokenDict.o: TokenDict.cpp
+	$(CPP) -c TokenDict.cpp -o TokenDict.o $(CXXFLAGS)
+
+WordParseClass.o: WordParseClass.cpp
+	$(CPP) -c WordParseClass.cpp -o WordParseClass.o $(CXXFLAGS)
